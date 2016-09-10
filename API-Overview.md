@@ -9,6 +9,18 @@ Constructor: `new SynchronousBlueAPI(String publisher, String app, String versio
 ##Asynchronous API - `AsyncBlueAPI`
 This API does not block code flow. All work happens on a separate thread, and information is passed to an object implementing `BlueRequester`, specified in the API's constructor. 
 
+Constructor: `new AsyncBlueAPI(BlueRequester requester, String publisher, String app, String version)`
+
+##Async API Listener - `BlueRequester`
+The asynchronous API sends all received responses to a `BlueRequester`. Data is returned in JSON format as specified in [The Blue Alliance API Docs](https://www.thebluealliance.com/apidocs). 
+
+###Interface Methods to Implement:
+    void onResponse(String response);
+    void onError(Exception e);
+
+##Offline API - `OfflineBlueAPI`
+Documentation coming soon...
+
 ##Methods Available
 **A note on team keys and event keys:** A team or event key is a key used by TBA to reference specific entities. Team keys are in the form `frc1902` and event keys are in the form `2016flor`. 
 
